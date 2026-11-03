@@ -6,8 +6,8 @@
   <arg name="real_time_plot" default="false"/>
 
   <node pkg="visualization_tools" exec="visualizationTools" name="visualizationTools" output="screen">
-    <param name="metricFile" value="$(find-pkg-share vehicle_simulator)/log/metrics" />
-    <param name="trajFile" value="$(find-pkg-share vehicle_simulator)/log/trajectory" />
+    <param name="metricFile" value="$(env EXPRO_RUN_DIR $(find-pkg-share vehicle_simulator)/log)/metrics" />
+    <param name="trajFile" value="$(env EXPRO_RUN_DIR $(find-pkg-share vehicle_simulator)/log)/trajectory" />
     <param name="mapFile" value="$(find-pkg-share vehicle_simulator)/mesh/$(var world_name)/preview/pointcloud.ply" />
     <param name="overallMapVoxelSize" value="0.5" />
     <param name="exploredAreaVoxelSize" value="0.3" />
